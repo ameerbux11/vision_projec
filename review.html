@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillOra Reviews</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Particle Canvas -->
+  <canvas id="particles"></canvas>
+  
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="top-left">
+      <div class="logo">SkillOra</div>
+    </div>
+
+    <div class="top-center">
+      <button class="click-toggle" onclick="toggleSecondBar()">
+        <p id="p"><i class="fas fa-angle-down"></i></p>
+      </button>
+    </div>
+
+    <div class="top-right">
+      <div class="search-container">
+        <button class="search-icon" onclick="toggleSearch()">
+          <i class="fas fa-search"></i>
+        </button>
+        <input type="text" placeholder="Search..." id="search-input" />
+      </div>
+      <button class="btn login" id="loginn" onclick="toggleLogin()">Login</button>
+      <button class="btn signup" id="signupn" onclick="toggleSignup()">Sign Up</button>
+    </div>
+  </div>
+  
+
+  <!-- Second Bar -->
+  <div id="second-bar" class="second-bar">
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="taking.html">Taking/Giving</a>
+      <a href="review.html">Review</a>
+      <a href="contact.html">Contact</a>
+      <a href="subscription.html">Subscription</a>
+    </div>
+    <div class="mode-toggle">
+      <button id="toggleBtn" class="toggle-btn">Show Giving Subjects</button>
+    </div>
+    <div class="career-btn">
+      <button class="btn career" onclick="openSidebar()">Career</button>
+    </div>
+  </div>
+  
+  <!-- Career Sidebar -->
+  <div id="career-sidebar" class="career-sidebar">
+    <div class="sidebar-header">
+      <h3 id="sidebar-title">Taking Subjects</h3>
+      <span class="close-btn" onclick="closeSidebar()">✖</span>
+    </div>
+    
+    <!-- Taking Subjects List -->
+    <ul id="taking-subjects" class="subject-list">
+      <li><a href="game.html?course=Full-Stack%20Web%20Development">Web Development</a></li>
+      <li><a href="game.html?course=Data%20Science%20%26%20Analytics">Data Science</a></li>
+      <li><a href="game.html?course=Cloud%20Computing%20with%20AWS%20%26%20Azure">Computer Science</a></li>
+      <li><a href="game.html?course=Software%20Engineering">Machine Learning</a></li>
+      <li><a href="game.html?course=Cybersecurity%20Fundamentals">Networking</a></li>
+      <li><a href="game.html?course=Digital%20Marketing%20%26%20SEO%20Mastery">Cyber Security</a></li>
+      <li><a href="game.html?course=Financial%20Literacy%20%26%20Investing%20Basics">Software Engineering</a></li>
+      <li><a href="game.html?course=Public%20Speaking%20%26%20Communication%20Skills">Cloud Computing</a></li>
+      <li><a href="game.html?course=Project%20Management%20with%20Agile%20%26%20Scrum">Mobile App Development</a></li>
+      <li><a href="game.html?course=Database%20Management">Database Management</a></li>
+    </ul>
+    
+    <!-- Giving Subjects List -->
+    <ul id="giving-subjects" class="subject-list">
+      <li><a href="interviewer.html?course=Full-Stack%20Web%20Development">Web Development</a></li>
+      <li><a href="interviewer.html?course=Data%20Science%20%26%20Analytics">Data Science</a></li>
+      <li><a href="interviewer.html?course=Cybersecurity%20Fundamentals">Computer Science</a></li>
+      <li><a href="interviewer.html?course=Cloud%20Computing%20with%20AWS%20%26%20Azure">Machine Learning</a></li>
+      <li><a href="interviewer.html?course=Digital%20Marketing%20%26%20SEO%20Mastery">Networking</a></li>
+      <li><a href="interviewer.html?course=Graphic%20Design%20%26%20UI%2FUX%20Essentials">Cyber Security</a></li>
+      <li><a href="interviewer.html?course=Financial%20Literacy%20%26%20Investing%20Basics">Software Engineering</a></li>
+      <li><a href="interviewer.html?course=Public%20Speaking%20%26%20Communication%20Skills">Cloud Computing</a></li>
+      <li><a href="interviewer.html?course=Project%20Management%20with%20Agile%20%26%20Scrum">Mobile App Development</a></li>
+      <li><a href="interviewer.html?course=Health%2C%20Fitness%20%26%20Nutrition%20Fundamentals">Database Management</a></li>
+    </ul>
+  </div>
+    <!-- Review Hero Section -->
+    <section class="review-hero">
+        <div class="container">
+            <h1>What Our Students Say</h1>
+            <p>Read real reviews from SkillOra students who have successfully prepared for their interviews and landed their dream jobs.</p>
+        </div>
+    </section>
+    
+    <!-- Overall Rating Section -->
+    <section class="overall-rating">
+        <div class="container">
+            <div class="rating-container">
+                <div class="rating-summary">
+                    <div class="average-rating">4.8</div>
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div class="total-reviews">Based on 1,247 reviews</div>
+                </div>
+                
+                <div class="rating-breakdown">
+                    <div class="rating-bar">
+                        <div class="rating-label">5 Stars</div>
+                        <div class="bar-container">
+                            <div class="bar" style="width: 85%;"></div>
+                        </div>
+                        <div class="rating-count">1,060</div>
+                    </div>
+                    <div class="rating-bar">
+                        <div class="rating-label">4 Stars</div>
+                        <div class="bar-container">
+                            <div class="bar" style="width: 12%;"></div>
+                        </div>
+                        <div class="rating-count">150</div>
+                    </div>
+                    <div class="rating-bar">
+                        <div class="rating-label">3 Stars</div>
+                        <div class="bar-container">
+                            <div class="bar" style="width: 2%;"></div>
+                        </div>
+                        <div class="rating-count">25</div>
+                    </div>
+                    <div class="rating-bar">
+                        <div class="rating-label">2 Stars</div>
+                        <div class="bar-container">
+                            <div class="bar" style="width: 0.5%;"></div>
+                        </div>
+                        <div class="rating-count">6</div>
+                    </div>
+                    <div class="rating-bar">
+                        <div class="rating-label">1 Star</div>
+                        <div class="bar-container">
+                            <div class="bar" style="width: 0.5%;"></div>
+                        </div>
+                        <div class="rating-count">6</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Reviews Section -->
+    <section class="reviews-section">
+        <div class="container">
+            <h2>Recent Reviews</h2>
+            <div class="reviews-container">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">AS</div>
+                            <div class="reviewer-details">
+                                <h4>Ahmed Siddiqui</h4>
+                                <div class="review-date">March 15, 2023</div>
+                            </div>
+                        </div>
+                        <div class="review-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>5.0</span>
+                        </div>
+                    </div>
+                    <div class="review-content">
+                        <p>SkillOra completely transformed my interview preparation. The MCQs were spot-on and covered exactly what I needed for my software engineering interviews. I especially appreciated the detailed explanations for each answer. Thanks to SkillOra, I landed a job at a top tech company!</p>
+                    </div>
+                    <div class="review-tags">
+                        <span class="review-tag">Software Engineering</span>
+                        <span class="review-tag">MCQs</span>
+                        <span class="review-tag">Interview Success</span>
+                    </div>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">FS</div>
+                            <div class="reviewer-details">
+                                <h4>Fatima Shah</h4>
+                                <div class="review-date">February 28, 2023</div>
+                            </div>
+                        </div>
+                        <div class="review-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>5.0</span>
+                        </div>
+                    </div>
+                    <div class="review-content">
+                        <p>As a data science student, I found the interview preparation materials incredibly helpful. The platform is user-friendly and the content is well-organized. The mock interviews were particularly valuable in building my confidence. Highly recommended for anyone preparing for technical interviews!</p>
+                    </div>
+                    <div class="review-tags">
+                        <span class="review-tag">Data Science</span>
+                        <span class="review-tag">Mock Interviews</span>
+                        <span class="review-tag">Technical Interviews</span>
+                    </div>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">BK</div>
+                            <div class="reviewer-details">
+                                <h4>Bilal Khan</h4>
+                                <div class="review-date">January 10, 2023</div>
+                            </div>
+                        </div>
+                        <div class="review-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span>4.0</span>
+                        </div>
+                    </div>
+                    <div class="review-content">
+                        <p>The web development section is comprehensive and up-to-date with current industry standards. I would have liked to see more advanced topics covered, but overall it's a great resource for interview preparation. The customer support team is also very responsive and helpful.</p>
+                    </div>
+                    <div class="review-tags">
+                        <span class="review-tag">Web Development</span>
+                        <span class="review-tag">Customer Support</span>
+                        <span class="review-tag">Industry Standards</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Write Review Section -->
+    <section class="write-review">
+        <div class="container">
+            <h2>Share Your Experience</h2>
+            <div class="review-form-container">
+                <form id="reviewForm">
+                    <div class="form-group">
+                        <label for="reviewer-name">Your Name</label>
+                        <input type="text" id="reviewer-name" name="reviewer-name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reviewer-email">Email Address</label>
+                        <input type="email" id="reviewer-email" name="reviewer-email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Subject/Topic</label>
+                        <select id="subject" name="subject" required>
+                            <option value="">Select a subject</option>
+                            <option value="web-development">Web Development</option>
+                            <option value="data-science">Data Science</option>
+                            <option value="software-engineering">Software Engineering</option>
+                            <option value="cyber-security">Cyber Security</option>
+                            <option value="mobile-development">Mobile Development</option>
+                            <option value="cloud-computing">Cloud Computing</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="rating">Your Rating</label>
+                        <div class="rating-input">
+                            <div class="star-rating" id="starRating">
+                                <i class="far fa-star" data-rating="1"></i>
+                                <i class="far fa-star" data-rating="2"></i>
+                                <i class="far fa-star" data-rating="3"></i>
+                                <i class="far fa-star" data-rating="4"></i>
+                                <i class="far fa-star" data-rating="5"></i>
+                            </div>
+                            <span id="rating-text">Select a rating</span>
+                        </div>
+                        <input type="hidden" id="rating-value" name="rating" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="review-title">Review Title</label>
+                        <input type="text" id="review-title" name="review-title" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="review-content">Your Review</label>
+                        <textarea id="review-content" name="review-content" placeholder="Share your experience with SkillOra..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Submit Review</button>
+                    <div id="successMessage" class="success-message">
+                        Thank you for your review! It will be published after moderation.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+<footer class="site-footer">
+    <div class="footer-container">
+      <!-- About -->
+      <div class="footer-section">
+        <h3>About Us</h3>
+        <p>
+          We help candidates prepare and excel in their interviews through
+          mock sessions, expert guidance, and real-time feedback to ensure
+          career success.
+        </p>
+      </div>
+      <!-- Quick Links -->
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="categories.html">Interview Categories</a></li>
+          <li><a href="mock-interviews.html">Mock Interviews</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <!-- Contact -->
+      <div class="footer-section">
+        <h3>Contact Us</h3>
+        <p>Email: <a href="mailto:info@skillora.com">info@skillora.com</a></p>
+        <p>Phone: <a href="tel:+923001234567">+92-300-1234567</a></p>
+        <p>Location: Karachi, Pakistan</p>
+      </div>
+      <!-- Social Links -->
+      <div class="footer-section">
+        <h3>Follow Us</h3>
+        <div class="social-icons">
+          <a href="https://www.facebook.com/yourpage" target="_blank" aria-label="Facebook">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="https://twitter.com/yourprofile" target="_blank" aria-label="Twitter">
+            <i class="fab fa-twitter"></i>
+          </a>
+          <a href="https://www.instagram.com/yourprofile" target="_blank" aria-label="Instagram">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="https://www.youtube.com/yourchannel" target="_blank" aria-label="YouTube">
+            <i class="fab fa-youtube"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 SkillOra. All Rights Reserved.</p>
+    </div>
+  </footer>
+    <script src="script.js">
+        // Star Rating Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const stars = document.querySelectorAll('#starRating i');
+            const ratingText = document.getElementById('rating-text');
+            const ratingValue = document.getElementById('rating-value');
+            
+            // Rating descriptions
+            const ratingDescriptions = {
+                1: "Poor",
+                2: "Fair",
+                3: "Good",
+                4: "Very Good",
+                5: "Excellent"
+            };
+            
+            // Add click event to each star
+            stars.forEach(star => {
+                star.addEventListener('click', function() {
+                    const rating = parseInt(this.getAttribute('data-rating'));
+                    
+                    // Update stars appearance
+                    stars.forEach((s, index) => {
+                        if (index < rating) {
+                            s.classList.remove('far');
+                            s.classList.add('fas', 'active');
+                        } else {
+                            s.classList.remove('fas', 'active');
+                            s.classList.add('far');
+                        }
+                    });
+                    
+                    // Update rating text and value
+                    ratingText.textContent = ratingDescriptions[rating];
+                    ratingValue.value = rating;
+                });
+                
+                // Add hover effect
+                star.addEventListener('mouseover', function() {
+                    const rating = parseInt(this.getAttribute('data-rating'));
+                    
+                    stars.forEach((s, index) => {
+                        if (index < rating) {
+                            s.classList.add('hover');
+                        } else {
+                            s.classList.remove('hover');
+                        }
+                    });
+                });
+                
+                // Remove hover effect when mouse leaves
+                star.addEventListener('mouseout', function() {
+                    stars.forEach(s => {
+                        s.classList.remove('hover');
+                    });
+                });
+            });
+            
+            // Form submission
+            const reviewForm = document.getElementById('reviewForm');
+            const successMessage = document.getElementById('successMessage');
+            
+            reviewForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Basic validation
+                if (ratingValue.value === '') {
+                    alert('Please select a rating');
+                    return;
+                }
+                
+                // In a real application, you would send the form data to a server here
+                // For this demo, we'll just show the success message
+                
+                // Show success message
+                successMessage.style.display = 'block';
+                
+                // Reset form after 3 seconds
+                setTimeout(function() {
+                    reviewForm.reset();
+                    successMessage.style.display = 'none';
+                    
+                    // Reset stars
+                    stars.forEach(star => {
+                        star.classList.remove('fas', 'active');
+                        star.classList.add('far');
+                    });
+                    
+                    ratingText.textContent = 'Select a rating';
+                    ratingValue.value = '';
+                }, 3000);
+            });
+        });
+    </script>
+</body>
+</html>

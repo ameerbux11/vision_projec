@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Taking/Giving - SkillOra</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+  </style>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <canvas id="particles"></canvas>
+  
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="top-left">
+      <div class="logo">SkillOra</div>
+    </div>
+
+    <div class="top-center">
+      <button class="click-toggle" onclick="toggleSecondBar()">
+        <p id="p"><i class="fas fa-angle-down"></i></p>
+      </button>
+    </div>
+
+    <div class="top-right">
+      <div class="search-container">
+        <button class="search-icon" onclick="toggleSearch()">
+          <i class="fas fa-search"></i>
+        </button>
+        <input type="text" placeholder="Search..." id="search-input" />
+      </div>
+      <button class="btn login" id="loginn" onclick="toggleLogin()">Login</button>
+      <button class="btn signup" id="signupn" onclick="toggleSignup()">Sign Up</button>
+    </div>
+  </div>
+  
+
+  <!-- Second Bar -->
+  <div id="second-bar" class="second-bar">
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="taking.html">Taking/Giving</a>
+      <a href="review.html">Review</a>
+      <a href="contact.html">Contact</a>
+      <a href="subscription.html">Subscription</a>
+    </div>
+    <div class="mode-toggle">
+      <button id="toggleBtn" class="toggle-btn">Show Giving Subjects</button>
+    </div>
+    <div class="career-btn">
+      <button class="btn career" onclick="openSidebar()">Career</button>
+    </div>
+  </div>
+  
+  <!-- Career Sidebar -->
+  <div id="career-sidebar" class="career-sidebar">
+    <div class="sidebar-header">
+      <h3 id="sidebar-title">Taking Subjects</h3>
+      <span class="close-btn" onclick="closeSidebar()">✖</span>
+    </div>
+    
+    <!-- Taking Subjects List -->
+    <ul id="taking-subjects" class="subject-list">
+      <li><a href="game.html?course=Full-Stack%20Web%20Development">Web Development</a></li>
+      <li><a href="game.html?course=Data%20Science%20%26%20Analytics">Data Science</a></li>
+      <li><a href="game.html?course=Cloud%20Computing%20with%20AWS%20%26%20Azure">Computer Science</a></li>
+      <li><a href="game.html?course=Software%20Engineering">Machine Learning</a></li>
+      <li><a href="game.html?course=Cybersecurity%20Fundamentals">Networking</a></li>
+      <li><a href="game.html?course=Digital%20Marketing%20%26%20SEO%20Mastery">Cyber Security</a></li>
+      <li><a href="game.html?course=Financial%20Literacy%20%26%20Investing%20Basics">Software Engineering</a></li>
+      <li><a href="game.html?course=Public%20Speaking%20%26%20Communication%20Skills">Cloud Computing</a></li>
+      <li><a href="game.html?course=Project%20Management%20with%20Agile%20%26%20Scrum">Mobile App Development</a></li>
+      <li><a href="game.html?course=Database%20Management">Database Management</a></li>
+    </ul>
+    
+    <!-- Giving Subjects List -->
+    <ul id="giving-subjects" class="subject-list">
+      <li><a href="interviewer.html?course=Full-Stack%20Web%20Development">Web Development</a></li>
+      <li><a href="interviewer.html?course=Data%20Science%20%26%20Analytics">Data Science</a></li>
+      <li><a href="interviewer.html?course=Cybersecurity%20Fundamentals">Computer Science</a></li>
+      <li><a href="interviewer.html?course=Cloud%20Computing%20with%20AWS%20%26%20Azure">Machine Learning</a></li>
+      <li><a href="interviewer.html?course=Digital%20Marketing%20%26%20SEO%20Mastery">Networking</a></li>
+      <li><a href="interviewer.html?course=Graphic%20Design%20%26%20UI%2FUX%20Essentials">Cyber Security</a></li>
+      <li><a href="interviewer.html?course=Financial%20Literacy%20%26%20Investing%20Basics">Software Engineering</a></li>
+      <li><a href="interviewer.html?course=Public%20Speaking%20%26%20Communication%20Skills">Cloud Computing</a></li>
+      <li><a href="interviewer.html?course=Project%20Management%20with%20Agile%20%26%20Scrum">Mobile App Development</a></li>
+      <li><a href="interviewer.html?course=Health%2C%20Fitness%20%26%20Nutrition%20Fundamentals">Database Management</a></li>
+    </ul>
+  </div>
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <h1>Practice Makes Perfect</h1>
+      <p>Choose your role to start your interview preparation journey. Whether you're preparing for an interview or helping others practice, SkillOra has the tools you need.</p>
+    </div>
+  </section>
+  
+  <!-- Choice Section -->
+  <section class="choice-section">
+    <div class="choice-container">
+      <!-- Taking Interview Card -->
+      <div class="choice-card taking">
+        <div class="choice-header">
+          <div class="choice-icon">👤</div>
+          <h2>Taking an Interview</h2>
+          <p>Prepare as a candidate</p>
+        </div>
+        <div class="choice-content">
+          <h3>Practice for Your Dream Job</h3>
+          <p>Get realistic interview practice with our AI-powered platform. Receive immediate feedback on your answers, body language, and communication skills.</p>
+          <p>Choose from various difficulty levels and specific career subjects to tailor your practice sessions.</p>
+          <a href="game.html"  class="choice-btn">Taking</a>
+        </div>
+      </div>
+      
+      <!-- Giving Interview Card -->
+      <div class="choice-card giving">
+        <div class="choice-header">
+          <div class="choice-icon">👥</div>
+          <h2>Giving an Interview</h2>
+          <p>Practice as an interviewer</p>
+        </div>
+        <div class="choice-content">
+          <h3>Hone Your Interviewing Skills</h3>
+          <p>Practice conducting interviews and improve your questioning techniques. Perfect for hiring managers, team leads, and anyone involved in the hiring process.</p>
+          <p>Access a database of questions and evaluation criteria to make your practice sessions effective.</p>
+    <a href="interviewer.html"  class="choice-btn">Giving</a>        
+  </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Features Section -->
+  
+  
+  <!-- Testimonials Section -->
+  <section class="testimonials-section">
+    <h2>What Our Users Say</h2>
+    <div class="testimonials-container">
+      <div class="testimonial-card">
+        <div class="testimonial-content">
+          "SkillOra helped me tremendously in preparing for my technical interviews. The realistic practice sessions gave me the confidence I needed to ace my actual interviews."
+        </div>
+        <div class="testimonial-author">
+          <div class="author-avatar">AK</div>
+          <div class="author-info">
+            <h4>Ahmed Khan</h4>
+            <p>Software Engineer at TechSolutions</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="testimonial-card">
+        <div class="testimonial-content">
+          "As a hiring manager, SkillOra's 'Giving Interview' feature has been invaluable for refining my questioning techniques and evaluation criteria."
+        </div>
+        <div class="testimonial-author">
+          <div class="author-avatar">SR</div>
+          <div class="author-info">
+            <h4>Sarah Riaz</h4>
+            <p>HR Manager at InnovateCorp</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="testimonial-card">
+        <div class="testimonial-content">
+          "The detailed feedback and analytics provided after each practice session helped me identify my weak areas and improve significantly."
+        </div>
+        <div class="testimonial-author">
+          <div class="author-avatar">MJ</div>
+          <div class="author-info">
+            <h4>Maria Javed</h4>
+            <p>Data Analyst at DataWorks</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <!-- About -->
+      <div class="footer-section">
+        <h3>About Us</h3>
+        <p>
+          We help candidates prepare and excel in their interviews through
+          mock sessions, expert guidance, and real-time feedback to ensure
+          career success.
+        </p>
+      </div>
+      <!-- Quick Links -->
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="categories.html">Interview Categories</a></li>
+          <li><a href="mock-interviews.html">Mock Interviews</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <!-- Contact -->
+      <div class="footer-section">
+        <h3>Contact Us</h3>
+        <p>Email: <a href="@skillora.com">@skillora.com</a></p>
+        <p>Phone: <a href="tel:+923001234567">+92-300-1234567</a></p>
+        <p>Location: Hyderabad, Pakistan</p>
+      </div>
+      <!-- Social Links -->
+      <div class="footer-section">
+        <h3>Follow Us</h3>
+        <div class="social-icons">
+          <a href="https://www.facebook.com/yourpage" target="_blank" aria-label="Facebook">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="https://twitter.com/yourprofile" target="_blank" aria-label="Twitter">
+            <i class="fab fa-twitter"></i>
+          </a>
+          <a href="https://www.instagram.com/yourprofile" target="_blank" aria-label="Instagram">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="https://www.youtube.com/yourchannel" target="_blank" aria-label="YouTube">
+            <i class="fab fa-youtube"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 SkillOra. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="game.js">
+    // // Particle animation from the example
+    // const canvas = document.getElementById("particles");
+    // const ctx = canvas.getContext("2d");
+    // const toggleBtn = document.getElementById("toggleBtn");
+    // const sidebar = document.getElementById("career-sidebar");
+    // const takingList = document.getElementById("taking-subjects");
+    // const givingList = document.getElementById("giving-subjects");
+    // const sidebarTitle = document.getElementById("sidebar-title");
+    // const body = document.body;
+
+    // let particlesArray;
+    // let showingTaking = true;
+
+    // // Particle colors based on theme
+    // const colors = { 
+    //   dark: "#00faff", 
+    //   light: "#ff8800" 
+    // };
+    
+    // // Set initial theme
+    // let theme = body.classList.contains("dark-mode") ? "dark" : "light";
+
+    // // resize
+    // function resizeCanvas() {
+    //   canvas.width = window.innerWidth;
+    //   canvas.height = window.innerHeight;
+    // }
+    // window.addEventListener("resize", resizeCanvas);
+    // resizeCanvas();
+
+    // // particle class
+    // class Particle {
+    //   constructor() {
+    //     this.x = Math.random() * canvas.width;
+    //     this.y = Math.random() * canvas.height;
+    //     // Increased particle size from 2 to 3.5
+    //     this.size = 3.5;
+    //     this.speedX = (Math.random() - 0.5) * 1;
+    //     this.speedY = (Math.random() - 0.5) * 1;
+    //   }
+    //   update() {
+    //     this.x += this.speedX;
+    //     this.y += this.speedY;
+    //     if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+    //     if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+    //   }
+    //   draw() {
+    //     ctx.fillStyle = colors[theme];
+    //     ctx.beginPath();
+    //     ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    //     ctx.closePath();
+    //     ctx.fill();
+    //   }
+    // }
+
+    // function init() {
+    //   particlesArray = [];
+    //   for (let i = 0; i < 80; i++) {
+    //     particlesArray.push(new Particle());
+    //   }
+    // }
+
+    // function animate() {
+    //   // Set canvas background to match body background
+    //   ctx.fillStyle = getComputedStyle(document.body).getPropertyValue('--light');
+    //   ctx.fillRect(0, 0, canvas.width, canvas.height);
+      
+    //   for (let p of particlesArray) {
+    //     p.update();
+    //     p.draw();
+    //   }
+    //   requestAnimationFrame(animate);
+    // }
+
+    // // Update particle colors when theme changes
+    // function updateParticleColors() {
+    //   theme = body.classList.contains("dark-mode") ? "dark" : "light";
+    // }
+
+    // // Toggle button functionality for Taking/Giving mode
+    // let isGivingMode = false;
+    
+    // toggleBtn.addEventListener('click', function() {
+    //   isGivingMode = !isGivingMode;
+      
+    //   if (isGivingMode) {
+    //     // Switch to Giving mode (light theme)
+    //     takingList.style.display = 'none';
+    //     givingList.style.display = 'block';
+    //     sidebarTitle.textContent = 'Giving Subjects';
+    //     body.classList.remove('dark-mode');
+    //     toggleBtn.textContent = 'Show Taking Subjects';
+    //   } else {
+    //     // Switch to Taking mode (dark theme)
+    //     givingList.style.display = 'none';
+    //     takingList.style.display = 'block';
+    //     sidebarTitle.textContent = 'Taking Subjects';
+    //     body.classList.add('dark-mode');
+    //     toggleBtn.textContent = 'Show Giving Subjects';
+    //   }
+      
+    //   // Update particle colors
+    //   updateParticleColors();
+      
+    //   // Keep the sidebar open when switching modes
+    //   openSidebar();
+    // });
+
+    // // Initialize particles and animation
+    // init();
+    // animate();
+
+    // // Toggle second navigation bar
+    // function toggleSecondBar() {
+    //   const secondBar = document.getElementById('second-bar');
+    //   const arrow = document.querySelector('.click-toggle i');
+      
+    //   secondBar.classList.toggle('hidden');
+      
+    //   if (secondBar.classList.contains('hidden')) {
+    //     arrow.classList.remove('fa-angle-down');
+    //     arrow.classList.add('fa-angle-up');
+    //   } else {
+    //     arrow.classList.remove('fa-angle-up');
+    //     arrow.classList.add('fa-angle-down');
+    //   }
+    // }
+    
+    // // Toggle search input
+    // function toggleSearch() {
+    //   const searchInput = document.getElementById('search-input');
+    //   searchInput.classList.toggle('active');
+      
+    //   if (searchInput.classList.contains('active')) {
+    //     searchInput.focus();
+    //   }
+    // }
+    
+    // // Toggle login (placeholder)
+    // function toggleLogin() {
+    //   alert('Login functionality would be implemented here.');
+    //   // Implementation would go here
+    // }
+    
+    // // Toggle signup (placeholder)
+    // function toggleSignup() {
+    //   alert('Signup functionality would be implemented here.');
+    //   // Implementation would go here
+    // }
+    
+    // // Open career sidebar
+    // function openSidebar() {
+    //   document.getElementById('career-sidebar').classList.add('active');
+    // }
+    
+    // // Close career sidebar
+    // function closeSidebar() {
+    //   document.getElementById('career-sidebar').classList.remove('active');
+    // }
+    
+    // // Close sidebar when clicking outside
+    // document.addEventListener('click', function(event) {
+    //   const sidebar = document.getElementById('career-sidebar');
+    //   const careerBtn = document.querySelector('.btn.career');
+    //   const toggleBtn = document.getElementById('toggleBtn');
+      
+    //   // Check if click is outside of sidebar, not on career button, and not on toggle button
+    //   if (!sidebar.contains(event.target) && 
+    //       event.target !== careerBtn && 
+    //       !careerBtn.contains(event.target) &&
+    //       event.target !== toggleBtn && 
+    //       !toggleBtn.contains(event.target)) {
+    //     closeSidebar();
+    //   }
+    // });
+    
+  </script>
+
+</body>
+</html>
